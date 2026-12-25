@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070b12" />
+  <title>50 ГЕРЦ: Економіка дефіциту (v2.7.0)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Crash Fallback Banner -->
+  <div id="err-banner" class="hidden">
+    <span id="err-text">Помилка запуску.</span>
+    <button class="action-btn red" onclick="hardResetSave()">Скинути збереження</button>
+  </div>
+
+  <!-- Diegetic Screen Edge Effects -->
+  <div id="edge-fx"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-box"></div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="hdr-pill">
+        <span id="hdr-clock" class="mono">День 1 • 08:00</span>
+        <span id="hdr-temp" class="mono text-cyan">+12°C</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <div class="spd-group">
+          <button id="btn-spd-05" class="spd-btn" onclick="setSpeed(0.5)">0.5x</button>
+          <button id="btn-spd-1" class="spd-btn active" onclick="setSpeed(1)">1x</button>
+          <button id="btn-spd-2" class="spd-btn" onclick="setSpeed(2)">2x</button>
+          <button id="btn-spd-4" class="spd-btn" onclick="setSpeed(4)">4x</button>
+        </div>
+        <button id="btn-pause" class="icon-btn" onclick="togglePause()" title="Пауза / Старт">▶</button>
+        <button id="btn-sound" class="icon-btn" onclick="toggleSound()" title="Звук">🔊</button>
+      </div>
+    </header>
+
+    <!-- Sticky Telemetry Strip (Always visible on Станції & Звіт) -->
+    <div id="sticky-telemetry" class="hidden">
+      <div class="st-pill">
+        <span class="st-lbl">Частота <span id="st-achr-badge" class="achr-badge hidden" style="font-size:7px; padding:0 4px;">АЧР</span></span>
+        <span id="st-freq" class="st-val mono text-green">50.00 Гц</span>
+      </div>
+      <div id="st-trust-pill" class="st-pill">
+        <span class="st-lbl">Довіра</span>
+        <span id="st-trust" class="st-val mono text-green">85%</span>
+      </div>
+      <div class="st-pill">
+        <span class="st-lbl">Баланс</span>
+        <span id="st-balance" class="st-val mono text-green">+0.0 МВт</span>
+      </div>
+      <div class="st-pill">
+        <span class="st-lbl">Бюджет</span>
+        <span id="st-budget" class="st-val mono">₴2.10M</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: ПУЛЬТ -->
+    <section id="view-pult" class="view-section">
+      <!-- Hero Telemetry -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="flex items-center">
+            <span id="hud-freq" class="freq-readout mono">50.00</span>
+            <span class="freq-unit">Гц</span>
+          </div>
+          <div class="seg-bar-wrap">
+            <div class="seg-bar-head mono">
+              <span>47.5</span>
+              <span id="hud-achr1" class="achr-badge stage1 hidden">АЧР-1: 2.5с</span>
+              <span id="hud-achr" class="achr-badge hidden">РОЗВАЛ: 6.0с</span>
+              <span id="hud-50-lbl">50.0</span>
+              <span>51.5</span>
+            </div>
+            <div id="seg-bar" class="seg-bar">
+              <div class="seg-cell danger-zone"></div><div class="seg-cell danger-zone"></div><div class="seg-cell"></div>
+              <div class="seg-cell"></div><div class="seg-cell"></div><div class="seg-cell"></div>
+              <div class="seg-cell"></div><div class="seg-cell"></div><div class="seg-cell"></div>
+              <div class="seg-cell danger-zone"></div><div class="seg-cell danger-zone"></div>
+            </div>
+            <div class="freq-forecast-track" title="Прогноз частоти через 12 с">
+              <div id="freq-forecast-vec" class="freq-forecast-vector" style="left:62.5%; width:2%; background:var(--emerald);"></div>
+            </div>
+            <div class="freq-forecast-lbl mono">
+              <span class="text-muted">Прогноз (12с):</span>
+              <span id="hud-freq-pred" class="text-green">50.00 Гц (→)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="stat-pill">
+            <span class="stat-lbl">Баланс</span>
+            <span id="hud-balance-pill" class="stat-val mono text-green">БАЛАНС +0.0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-lbl">Бюджет</span>
+            <span id="hud-budget" class="stat-val mono">₴2.10M</span>
+          </div>
+          <div id="hud-trust-pill" class="stat-pill">
+            <span class="stat-lbl">Довіра</span>
+            <span id="hud-trust" class="stat-val mono text-green">85%</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-lbl">Імп/Експ</span>
+            <span id="hud-impexp" class="stat-val mono text-cyan">0/10</span>
+          </div>
+        </div>
+
+        <div id="hud-blackstart-bar" class="hidden" style="margin-top:6px;">
+          <div class="flex justify-between mono" style="font-size:9px; color:#fcd34d;">
+            <span id="hud-bs-text">ЧОРНИЙ СТАРТ...</span>
+            <span id="hud-bs-pct">0%</span>
+          </div>
+          <div class="bar-track"><div id="hud-bs-fill" class="bar-fill" style="width:0%; background:var(--amber);"></div></div>
+        </div>
+      </div>
+
+      <!-- Active Emergency Banner -->
+      <div id="emg-banner" class="hidden"></div>
+
+      <!-- Lightweight Day-1 Onboarding Pill (v1.9.0) -->
+      <div id="onboard-pill" class="hidden" style="background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.38); border-radius:9px; padding:4px 8px; display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9.5px; color:#cffafe;">
+        <span id="onboard-text">1/3 • Старт: тримайте 50.0 Гц через «1 ЧЕРГА» або ГПУ</span>
+        <button onclick="dismissOnboard()" style="color:#94a3b8; font-weight:800; font-size:11px; padding:0 4px;" aria-label="Сховати">✕</button>
+      </div>
+
+      <!-- Two Substation Load Bars -->
+      <div class="hub-row">
+        <button id="hub-btn-N" class="hub-btn" onclick="toggleHubFilter('N')">
+          <div class="flex justify-between items-center" style="font-size:9.5px; font-weight:800;">
+            <span>ПІВНІЧ</span>
+            <span id="hub-n-pct" class="mono">32% (24/75)</span>
+          </div>
+          <div class="bar-track"><div id="hub-n-fill" class="bar-fill" style="width:32%; background:var(--cyan);"></div></div>
+        </button>
+        <button id="hub-btn-S" class="hub-btn" onclick="toggleHubFilter('S')">
+          <div class="flex justify-between items-center" style="font-size:9.5px; font-weight:800;">
+            <span>ПІВДЕНЬ</span>
+            <span id="hub-s-pct" class="mono">38% (28/75)</span>
+          </div>
+          <div class="bar-track"><div id="hub-s-fill" class="bar-fill" style="width:38%; background:var(--purple);"></div></div>
+        </button>
+      </div>
+
+      <!-- Collapsible 60fps SCADA Canvas (v2.3.0) -->
+      <div id="map-wrap">
+        <div id="map-toolbar">
+          <button id="btn-canvas-mode" class="map-overlay-btn" onclick="toggleCanvasMode()">📈 50 Гц</button>
+          <button id="btn-map-auto" class="map-overlay-btn active-cyan" onclick="toggleAutoBalance()" title="Керує лише генерацією та BESS">⚙️ АВТО</button>
+          <button id="btn-map-rules" class="map-overlay-btn active-cyan" onclick="openSheet('auto')" title="Правила автоматики та Merit Order">🤖 Правила</button>
+          <button id="btn-map-dr" class="map-overlay-btn" onclick="triggerQuickDR()">⚡ DR</button>
+          <button id="btn-map-help" class="map-overlay-btn" onclick="openSheet('help')">❓</button>
+          <button id="btn-map-collapse" class="map-overlay-btn" onclick="toggleMapCollapse()">▲</button>
+        </div>
+        <canvas id="map-canvas"></canvas>
+      </div>
+
+      <div id="map-collapsed-bar" class="hidden">
+        <span class="mono text-muted" style="font-size:9px; font-weight:800;">50 Гц</span>
+        <canvas id="spark-canvas"></canvas>
+        <button class="action-btn" style="padding:3px 7px; font-size:9px;" onclick="toggleMapCollapse()">▼ Карта</button>
+      </div>
+
+      <!-- Single-line Modern Status Ticker (v2.4.0) -->
+      <div class="status-ticker">
+        <div class="ticker-main" onclick="openSheet('logs')" title="Відкрити журнал подій">
+          <span id="ticker-dot" style="color:var(--emerald);">●</span>
+          <span id="ticker-risk" class="mono" style="font-weight:800; color:var(--emerald);">0%</span>
+          <span style="color:var(--muted);">•</span>
+          <span id="ticker-msg">Система стабільна</span>
+        </div>
+        <button id="btn-extra-tel" class="ticker-btn" onclick="toggleExtraTelemetry()">📊 Графіки ▾</button>
+      </div>
+
+      <!-- Collapsible Extra Telemetry (24h Forecast + Risk Gauge + Mini Log) -->
+      <div id="extra-telemetry" class="collapsed" style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
+        <!-- Compact 24h Load & Solar Forecast Strip -->
+        <div id="forecast-24h-card" style="background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:6px 10px; display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; flex-direction:column; min-width:74px;">
+            <span style="font-size:7.5px; font-weight:800; color:var(--muted); text-transform:uppercase;">Прогноз 24г</span>
+            <span id="forecast-24h-peak" class="mono text-amber" style="font-size:8.5px; font-weight:800;">Пік 19:00</span>
+          </div>
+          <canvas id="forecast-24h-canvas" style="flex:1; height:24px; display:block;"></canvas>
+        </div>
+
+        <!-- Risk Gauge & Compact Event Log -->
+        <div class="telemetry-split">
+          <div id="risk-card" class="risk-card">
+            <div class="flex justify-between items-center" style="width:100%;">
+              <span style="font-size:8px; font-weight:800; color:var(--muted); text-transform:uppercase;">Ризик аварії</span>
+              <span id="risk-lvl-lbl" class="mono text-green" style="font-size:8px; font-weight:800;">НОРМА</span>
+            </div>
+            <svg viewBox="0 0 100 54" style="width:86px; height:42px; overflow:visible;">
+              <path d="M 10 48 A 40 40 0 0 1 90 48" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="8" stroke-linecap="round" />
+              <path id="risk-arc" d="M 10 48 A 40 40 0 0 1 90 48" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+              <text id="risk-pct-svg" x="50" y="45" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="14" font-weight="900">0%</text>
+            </svg>
+          </div>
+
+          <div class="log-mini-card" onclick="openSheet('logs')" title="Натисніть для повного журналу">
+            <div class="flex justify-between items-center">
+              <span style="font-size:8px; font-weight:800; color:var(--muted); text-transform:uppercase;">Журнал останніх подій</span>
+              <span class="mono text-cyan" style="font-size:8px; font-weight:800;">Усі ▸</span>
+            </div>
+            <div id="mini-log-list" class="log-mini-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consumer Filters -->
+      <div class="filter-row">
+        <button id="flt-all" class="flt-chip active" onclick="setFilter('all')">Усі (6)</button>
+        <button id="flt-N" class="flt-chip" onclick="setFilter('N')">Північ</button>
+        <button id="flt-S" class="flt-chip" onclick="setFilter('S')">Південь</button>
+        <button id="flt-alerts" class="flt-chip" onclick="setFilter('alerts')">Аварії (0)</button>
+      </div>
+
+      <!-- Scrollable 2-Column Consumers Grid -->
+      <div id="feeders-grid"></div>
+
+      <!-- Streamlined Bottom Thumb-Zone Control Dock (v2.4.0) -->
+      <div class="control-dock">
+        <div class="gpv-bar">
+          <div class="gpv-seg">
+            <button id="gpv-0" class="gpv-btn active-0" onclick="setGpvMode(0)">ГПВ ВИМК</button>
+            <button id="gpv-1" class="gpv-btn" onclick="setGpvMode(1)">1 ЧЕРГА</button>
+            <button id="gpv-2" class="gpv-btn" onclick="setGpvMode(2)">2 ЧЕРГИ</button>
+          </div>
+          <span id="gpv-info" class="mono text-muted" style="font-size:9px; font-weight:700; min-width:46px; text-align:right;">Усі ON</span>
+          <button id="btn-dock-toggle" class="dock-toggle-btn" onclick="toggleDockStations()">⚡ Пульт ▾</button>
+        </div>
+
+        <div id="dock-stations-grid" class="dock-grid collapsed">
+          <button id="dock-aes" class="dock-chip dc-amber" onclick="openSheet('aes')">
+            <span class="dc-top text-amber">АЕС 0/0</span>
+            <span class="dc-sub mono">0.0 МВт</span>
+          </button>
+          <button id="dock-maneuver" class="dock-chip dc-amber" onclick="openSheet('maneuver')">
+            <span class="dc-top text-amber">ТЕЦ / ГЕС</span>
+            <span class="dc-sub mono">24+7 МВт</span>
+          </button>
+          <button id="dock-gpu" class="dock-chip" onclick="toggleGPU()">
+            <span class="dc-top">ГПУ (2)</span>
+            <span class="dc-sub mono">ВИМК</span>
+          </button>
+          <button id="dock-diesel" class="dock-chip" onclick="openSheet('diesel')">
+            <span class="dc-top">Диз / ГАЕС</span>
+            <span class="dc-sub mono">⛽ 100%</span>
+          </button>
+          <button id="dock-bess" class="dock-chip dc-cyan" onclick="cycleBessMode()">
+            <span class="dc-top text-cyan">BESS 60%</span>
+            <span class="dc-sub mono">АВТО</span>
+          </button>
+          <button id="dock-imp" class="dock-chip dc-cyan" onclick="openSheet('import')">
+            <span class="dc-top text-cyan">Імп 10МВт</span>
+            <span class="dc-sub mono">АВТО</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: СТАНЦІЇ -->
+    <section id="view-stations" class="view-scroll hidden"></section>
+
+    <!-- TAB 3: ЗВІТ -->
+    <section id="view-report" class="view-scroll hidden"></section>
+
+    <!-- Bottom 3-Tab iOS Navigation -->
+    <nav class="bottom-nav">
+      <button id="nav-pult" class="nav-btn active" onclick="switchTab('pult')">
+        <span style="font-size:15px;">⚡</span><span>Пульт</span>
+      </button>
+      <button id="nav-stations" class="nav-btn" onclick="switchTab('stations')">
+        <span id="nav-stations-dot" class="nav-dot hidden"></span>
+        <span style="font-size:15px;">🏭</span><span>Станції</span>
+      </button>
+      <button id="nav-report" class="nav-btn" onclick="switchTab('report')">
+        <span style="font-size:15px;">📊</span><span>Звіт</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- HALF-SCREEN SHEET -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden" onclick="if(event.target===this) closeSheet()">
+    <div id="sheet-box" class="sheet-box"></div>
+  </div>
+
+  <!-- EVENT / DILEMMA / GAMEOVER MODAL -->
+  <div id="modal-event" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom:6px;">
+        <span id="ev-badge" class="badge b-crit">ПОДІЯ</span>
+        <span class="mono text-muted" style="font-size:10px;">АВТОПАУЗА</span>
+      </div>
+      <h3 id="ev-title" style="margin:0 0 8px; font-size:16px; font-weight:800; color:#fff;">Заголовок</h3>
+      <p id="ev-body" style="margin:0 0 12px; font-size:11.5px; color:#cbd5e1; line-height:1.45;"></p>
+      <div id="ev-actions" class="flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <!-- START & DIFFICULTY MODAL -->
+  <div id="modal-start" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom:4px;">
+        <span class="mono text-cyan" style="font-size:10px; font-weight:800; letter-spacing:0.06em;">50 ГЕРЦ • ВЕРСІЯ 2.7.0</span>
+        <span class="badge b-crit">HARD BALANCE</span>
+      </div>
+      <h2 style="margin:0; font-size:19px; font-weight:800; color:#fff;">Економіка дефіциту</h2>
+      <p style="margin:6px 0 10px; font-size:11.5px; color:#cbd5e1; line-height:1.42;">
+        Плавний старт із 6 споживачів (3 критичні) без блоку АЕС, повільна ГЕС-3 (6 МВт), часткові аварії ЖМ (−50%), ріст житла до ×2.5 та заводів до ×3.0 за погодженням, ліміт імпорту 10→20 МВт та Аварійний імпорт (+50 МВт на 4 год).
+      </p>
+
+      <div id="continue-wrap" class="hidden" style="margin-bottom:10px;">
+        <button id="btn-continue" class="primary-cta" onclick="continueGame()">▶ Продовжити</button>
+      </div>
+
+      <div class="diff-grid">
+        <button id="diff-std" class="diff-card selected" onclick="selectDifficulty('standard')">
+          <div style="font-size:12px; font-weight:800; color:#67e8f9;">⚡ Стандарт</div>
+          <div style="font-size:9.5px; color:#cbd5e1; line-height:1.35; margin-top:3px;">
+            • Вузли по 75 МВт<br>
+            • Мороз: 6 год<br>
+            • Рідші великі НС (~95г)
+          </div>
+        </button>
+        <button id="diff-hc" class="diff-card" onclick="selectDifficulty('hardcore')">
+          <div style="font-size:12px; font-weight:800; color:#fca5a5;">🔥 Хардкор</div>
+          <div style="font-size:9.5px; color:#cbd5e1; line-height:1.35; margin-top:3px;">
+            • Вузли по 65 МВт<br>
+            • OPEX ×1.35 • Мороз 4.5г<br>
+            • НС ~68г • Накладання Д14+
+          </div>
+        </button>
+      </div>
+
+      <div style="font-size:10px; color:var(--muted); margin-bottom:12px; line-height:1.35;">
+        💡 Прогрес зберігається автоматично кожні 10с і сумісний із попередніми сейвами.
+      </div>
+
+      <button id="btn-new-game" class="primary-cta" onclick="startGame()">Почати зміну →</button>
+    </div>
+  </div>
+
+  <script src="./js/balance.js"></script>
+  <script src="./js/city.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
