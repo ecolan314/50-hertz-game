@@ -108,10 +108,27 @@
       <p class="subtitle">Оберіть версію гри для запуску. Кожна версія зберігає прогрес окремо.</p>
     </header>
 
-    <a class="ver-card latest" href="./versions/v2.5.0/">
+    <a class="ver-card latest" href="./versions/v2.5.1/">
+      <div class="ver-top">
+        <span class="ver-title">v2.5.1</span>
+        <span class="badge b-new">Нова • Баланс парку</span>
+      </div>
+      <ul class="ver-list">
+        <li><strong>Прогресивне старіння OPEX:</strong> <code>+12%/добу</code> до 5д, далі <code>+25%/добу</code> (вигідніше оновлювати старі станції)</li>
+        <li>Чіткі підписи на слотах: <em>«Нова 24г/48г (0д) • Готова миттєво (б/в ~4.5–5д)»</em></li>
+        <li>На SCADA-мапі видно резерв: <code>ТЕЦ 19/48</code> (поточна / встановлена МВт)</li>
+        <li>Тости <code>warn/danger</code> опущено нижче смужки телеметрії на «Станціях» і «Звіті»</li>
+      </ul>
+      <div class="ver-cta cta-cyan">
+        <span>Запустити v2.5.1</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="ver-card" href="./versions/v2.5.0/">
       <div class="ver-top">
         <span class="ver-title">v2.5.0</span>
-        <span class="badge b-new">Нова • Ринок станцій</span>
+        <span class="badge b-old">Попередня</span>
       </div>
       <ul class="ver-list">
         <li><strong>Мульти-черги ГПВ:</strong> один об’єкт можна додати одразу в кілька черг (напр. <code>Ч1,3</code>)</li>
@@ -119,7 +136,7 @@
         <li><strong>Старіння та продаж:</strong> чим старша станція — дорожчий сервіс (<code>+12%/добу</code>); можна <strong>Продати</strong> й звільнити слот під нову</li>
         <li>Тихий тікер для <code>info/success</code> (без перекриття карток) + окреме збереження <code>hz50_v250_save</code></li>
       </ul>
-      <div class="ver-cta cta-cyan">
+      <div class="ver-cta cta-muted">
         <span>Запустити v2.5.0</span>
         <span>→</span>
       </div>
