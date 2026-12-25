@@ -108,19 +108,34 @@
       <p class="subtitle">Оберіть версію гри для запуску. Кожна версія зберігає прогрес окремо.</p>
     </header>
 
-    <a class="ver-card latest" href="./versions/v1.8.0/">
+    <a class="ver-card latest" href="./versions/v1.9.0/">
       <div class="ver-top">
-        <span class="ver-title">v1.8.0</span>
+        <span class="ver-title">v1.9.0</span>
         <span class="badge b-new">Нова • Рекомендована</span>
       </div>
       <ul class="ver-list">
-        <li>Виправлено петлю <code>52.50 Гц</code> після блекауту (резерв ~5 МВт)</li>
-        <li><code>АЧР-1</code> поважає ручний <code>КРИТ</code> і ріже <code>Ч3 → Ч2 → Ч1</code></li>
-        <li><strong>«Чистий пуск»</strong>: +1% довіри за пуск без провалу &lt;49.5 Гц</li>
-        <li><strong>Водосховище ГЕС</strong>, <strong>DR-щит</strong> (−50% штрафу VIP), <strong>прогноз 24г</strong></li>
-        <li>Швидкий вибір черги <code>Ч1 | Ч2 | Ч3 | КРИТ</code> у «Станціях»</li>
+        <li><strong>Об’єкти генерації на SCADA-мапі:</strong> <code>АЕС</code>, <code>ТЕЦ</code>, <code>ГЕС</code>, <code>ГПУ</code> з живими МВт і лініями</li>
+        <li>Пульсуюча індикація аварії / ремонту / низької води прямо на станції</li>
+        <li>Тап по станції на карті відкриває її керування</li>
+        <li>Легка підказка <code>1/3 → 3/3</code> на старті (з кнопкою <code>✕</code>)</li>
       </ul>
       <div class="ver-cta cta-cyan">
+        <span>Запустити v1.9.0</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="ver-card" href="./versions/v1.8.0/">
+      <div class="ver-top">
+        <span class="ver-title">v1.8.0</span>
+        <span class="badge b-old">Попередня</span>
+      </div>
+      <ul class="ver-list">
+        <li>Фаза <strong>«Будується»</strong> (~МВт за 30 год), пропуск порожніх черг ГПВ</li>
+        <li>Виправлено петлю <code>52.50 Гц</code> після блекауту, захист <code>КРИТ</code> в <code>АЧР-1</code></li>
+        <li>«Чистий пуск», водосховище ГЕС, DR-щит, прогноз 24г</li>
+      </ul>
+      <div class="ver-cta cta-muted">
         <span>Запустити v1.8.0</span>
         <span>→</span>
       </div>
