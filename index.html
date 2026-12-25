@@ -108,17 +108,34 @@
       <p class="subtitle">Оберіть версію гри для запуску. Кожна версія зберігає прогрес окремо.</p>
     </header>
 
-    <a class="ver-card latest" href="./versions/v2.6.0/">
+    <a class="ver-card latest" href="./versions/v2.7.0/">
+      <div class="ver-top">
+        <span class="ver-title">v2.7.0</span>
+        <span class="badge b-new">Нова • Живе місто</span>
+      </div>
+      <ul class="ver-list">
+        <li><strong>Жива панорама міста (City Diorama):</strong> замість сухої схеми — силуети <code>АЕС</code>, <code>ТЕЦ</code>, <code>ГЕС</code>, <code>ГПУ</code>, вежі ЛЕП і живі будинки!</li>
+        <li><strong>Вікна реагують на світло:</strong> теплі вогні при живленні, темрява й мерехтіння «свічок» при <code>ГПВ</code>/блекауті</li>
+        <li><strong>Атмосфера:</strong> цикл день/захід/ніч, місяць і зорі, сніг/дощ, відблиски у воді, <strong>полум’я й дим при пожежі/аварії</strong>, кран на <code>БУД</code></li>
+        <li>Модульна структура (<code>js/city.js</code>) + окреме збереження <code>hz50_v270_save</code></li>
+      </ul>
+      <div class="ver-cta cta-cyan">
+        <span>Запустити v2.7.0</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="ver-card" href="./versions/v2.6.0/">
       <div class="ver-top">
         <span class="ver-title">v2.6.0</span>
-        <span class="badge b-new">Нова • Модульна</span>
+        <span class="badge b-old">Попередня</span>
       </div>
       <ul class="ver-list">
         <li><strong>Модульна архітектура:</strong> розділено на <code>index.html</code>, <code>style.css</code>, <code>js/balance.js</code>, <code>js/main.js</code> + <code>assets/</code></li>
         <li><strong>Оптимізація для iPhone:</strong> захист від втрати тапів у «Станціях» (<code>pointerdown</code>) та економія батареї (10 FPS на паузі)</li>
         <li>Єдиний файл балансу <code>js/balance.js</code> + окреме збереження <code>hz50_v260_save</code></li>
       </ul>
-      <div class="ver-cta cta-cyan">
+      <div class="ver-cta cta-muted">
         <span>Запустити v2.6.0</span>
         <span>→</span>
       </div>
