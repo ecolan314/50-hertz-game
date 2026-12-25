@@ -2230,11 +2230,22 @@
       const nonAesCap = avail.ges + avail.tes + state.gpuMW + state.dieselMW + bessAvail + gaesAvail;
       return Math.max(0, nonAesCap - state.pDem);
     }
+    function getActiveGpvQueues() {
+      const present = [];
+      [1, 2, 3].forEach(q => {
+        if (state.feeders.some(f => f.queue === q)) present.push(q);
+      });
+      return present;
+    }
     function getOffQueues() {
       if (state.gpvMode === 0) return [];
-      const q1 = (state.gpvSlot % 3) + 1;
+      const active = getActiveGpvQueues();
+      if (active.length === 0) return [];
+      if (state.gpvMode >= active.length) return active.slice();
+      const idx = state.gpvSlot % active.length;
+      const q1 = active[idx];
       if (state.gpvMode === 1) return [q1];
-      const q2 = ((state.gpvSlot + 1) % 3) + 1;
+      const q2 = active[(idx + 1) % active.length];
       return [q1, q2];
     }
     function getFeederSteadyDemand(f) {
@@ -3328,6 +3339,7 @@
     }
 
     function turnFeederOn(f, isPlanned) {
+      if (f.outageLeftH > 0) return;
       const maxM = f.type === 'res' ? (isPlanned ? 0.45 : 0.85) : 0.32;
       const smartMod = state.upgrades.smartGrid ? 0.55 : 1.0;
       f.peakMult = 1 + maxM * smartMod * (1 - Math.exp(-f.offHours / 3.0));
@@ -3345,11 +3357,10 @@
     function onFeederTap(id) {
       const f = state.feeders.find(x => x.id === id);
       if (!f) return;
-      highlightedFeederId = id;
-      SoundFX.playClick(f.on ? 440 : 680);
-      SoundFX.vibrate(14);
 
       if (f.outageLeftH > 0) {
+        SoundFX.playClick(300);
+        SoundFX.vibrate(25);
         if (!f.crewAssigned) {
           const donor = state.feeders.find(x => x.outageLeftH > 0 && x.crewAssigned && !x.baseCrit && x.id !== f.id)
             || state.feeders.find(x => x.outageLeftH > 0 && x.crewAssigned && x.id !== f.id);
@@ -3361,9 +3372,15 @@
           } else {
             showToast('Усі бригади зайняті на магістралі!', 'warn');
           }
+        } else {
+          showToast(`🔧 «${f.name}» на ремонті (${fmtHoursMin(f.outageLeftH)}) — ввімкнення заблоковано.`, 'warn');
         }
         return;
       }
+
+      highlightedFeederId = id;
+      SoundFX.playClick(f.on ? 440 : 680);
+      SoundFX.vibrate(14);
 
       if (f.microOutageLeftH > 0) {
         const freeCrews = state.totalCrews - getBusyCrewsCount();
