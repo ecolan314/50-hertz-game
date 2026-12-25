@@ -1892,7 +1892,7 @@
 
         nextResIdx: 0,
         nextBizIdx: 0,
-        nextResDay: 3,
+        nextResDay: 2,
         nextResExpandDay: 4,
         nextBizDay: 2,
 
@@ -2233,7 +2233,7 @@
     function getActiveGpvQueues() {
       const present = [];
       [1, 2, 3].forEach(q => {
-        if (state.feeders.some(f => f.queue === q)) present.push(q);
+        if (state.feeders.some(f => !f.constructing && f.queue === q)) present.push(q);
       });
       return present;
     }
@@ -2614,6 +2614,23 @@
       const bizRevMod = (state.transportDebuffLeftH > 0 ? 0.80 : 1.0) * (1 - getNonPaymentRate());
 
       state.feeders.forEach(f => {
+        if (f.constructing) {
+          f.actualMW = 0;
+          f.on = false;
+          f.waveMult = 1.0;
+          f.buildLeftH = Math.max(0, (f.buildLeftH || 0) - dtGameH);
+          if (f.buildLeftH <= 0) {
+            f.constructing = false;
+            f.offHours = 0;
+            f.onMin = 0;
+            f.peakMult = 1.15;
+            f.on = true;
+            f.manualOverride = null;
+            SoundFX.playClick(760);
+            showToast(`🏙️ Введено в експлуатацію «${f.name}» (${f.baseMW.toFixed(1)} МВт)!`, 'warn');
+          }
+          return;
+        }
         if (f.queue === 0 && !f.baseCrit) extraCritCount += 1;
         if (f.frostPenaltyH > 0) f.frostPenaltyH = Math.max(0, f.frostPenaltyH - dtGameH);
         if (f.drLeftH > 0) f.drLeftH = Math.max(0, f.drLeftH - dtGameH);
@@ -3057,12 +3074,22 @@
         }
       }
 
-      // 1. Horizontal Residential / Municipal Growth (new districts up to 14-card cap)
+      // 1. Horizontal Residential / Municipal Growth: spawn in "Under Construction" state first
       if (state.day >= state.nextResDay && state.nextResIdx < GROWTH_RES_TPLS.length && state.feeders.length < MAX_FEEDERS) {
         const tpl = GROWTH_RES_TPLS[state.nextResIdx++];
-        state.feeders.push(makeFeeder(tpl));
+        const nf = makeFeeder(tpl);
+        const buildH = 30; // ~1.25 game days advance notice
+        const jitter = 0.90 + Math.random() * 0.20; // approximate ±10%
+        nf.constructing = true;
+        nf.buildTotalH = buildH;
+        nf.buildLeftH = buildH;
+        nf.buildEstMW = Math.max(0.5, Math.round(tpl.baseMW * jitter * 2) / 2);
+        nf.on = false;
+        nf.actualMW = 0;
+        nf.manualOverride = null;
+        state.feeders.push(nf);
         state.nextResDay = state.day + 4;
-        showToast(`🏙️ Місто росте: підключено «${tpl.name}» (+${tpl.baseMW} МВт)!`, 'warn');
+        showToast(`🏗️ Почато будівництво «${tpl.name}» (~${nf.buildEstMW.toFixed(1)} МВт, запуск за ${fmtHoursMin(buildH)})!`, 'info');
       }
 
       // 2. Vertical Residential Growth (existing districts expand phases up to 2.5x initial demand)
@@ -3320,6 +3347,7 @@
     function applyGpvSchedules(manualChange) {
       const offQs = getOffQueues();
       state.feeders.forEach(f => {
+        if (f.constructing) return;
         if (f.outageLeftH > 0 || f.microOutageLeftH > 0) return;
         if (manualChange) f.manualOverride = null;
         if (f.manualOverride !== null) return;
@@ -3339,7 +3367,7 @@
     }
 
     function turnFeederOn(f, isPlanned) {
-      if (f.outageLeftH > 0) return;
+      if (f.outageLeftH > 0 || f.constructing) return;
       const maxM = f.type === 'res' ? (isPlanned ? 0.45 : 0.85) : 0.32;
       const smartMod = state.upgrades.smartGrid ? 0.55 : 1.0;
       f.peakMult = 1 + maxM * smartMod * (1 - Math.exp(-f.offHours / 3.0));
@@ -3357,6 +3385,12 @@
     function onFeederTap(id) {
       const f = state.feeders.find(x => x.id === id);
       if (!f) return;
+
+      if (f.constructing) {
+        SoundFX.playClick(520);
+        showToast(`🏗️ «${f.name}» будується (~${(f.buildEstMW || f.baseMW).toFixed(1)} МВт, запуск через ${fmtHoursMin(f.buildLeftH || 0)}).`, 'info');
+        return;
+      }
 
       if (f.outageLeftH > 0) {
         SoundFX.playClick(300);
@@ -4445,18 +4479,19 @@
         const card = document.getElementById(`fcard-${f.id}`);
         if (!card) continue;
 
+        const isConstructing = !!f.constructing;
         const hubTripped = state.hubs[f.hub].tripLeftH > 0;
-        const isOutage = f.outageLeftH > 0;
+        const isOutage = !isConstructing && f.outageLeftH > 0;
         const isPartialOutage = isOutage && f.outagePartial;
-        const isMicro = f.microOutageLeftH > 0 && !isOutage;
+        const isMicro = !isConstructing && f.microOutageLeftH > 0 && !isOutage;
         const isWaiting = isOutage && !f.crewAssigned;
-        const isFreezing = f.freezeH > 0.5 && !isOutage && !isMicro;
-        const isPlannedGpv = !f.on && !isOutage && !isMicro && !hubTripped && f.queue > 0 && offQs.includes(f.queue) && f.manualOverride === null;
-        const isOvertime = f.on && (!isOutage || isPartialOutage) && !isMicro && !hubTripped && f.overtime && f.overtime.active && f.overtime.currentBonus > 0.02;
-        const isWave = f.on && (!isOutage || isPartialOutage) && !isMicro && !hubTripped && f.waveMult > 1.12;
-        const effectivelyOn = f.on && (!isOutage || isPartialOutage) && !isMicro && !hubTripped;
+        const isFreezing = !isConstructing && f.freezeH > 0.5 && !isOutage && !isMicro;
+        const isPlannedGpv = !isConstructing && !f.on && !isOutage && !isMicro && !hubTripped && f.queue > 0 && offQs.includes(f.queue) && f.manualOverride === null;
+        const isOvertime = !isConstructing && f.on && (!isOutage || isPartialOutage) && !isMicro && !hubTripped && f.overtime && f.overtime.active && f.overtime.currentBonus > 0.02;
+        const isWave = !isConstructing && f.on && (!isOutage || isPartialOutage) && !isMicro && !hubTripped && f.waveMult > 1.12;
+        const effectivelyOn = !isConstructing && f.on && (!isOutage || isPartialOutage) && !isMicro && !hubTripped;
 
-        let stCls = f.on ? 'st-on' : (isPlannedGpv ? 'st-gpv' : 'st-off');
+        let stCls = isConstructing ? 'st-gpv' : f.on ? 'st-on' : (isPlannedGpv ? 'st-gpv' : 'st-off');
         if (isOutage || hubTripped) stCls = isPartialOutage ? 'st-micro' : 'st-outage';
         else if (isMicro) stCls = 'st-micro';
         else if (isFreezing) stCls = 'st-frost';
@@ -4468,11 +4503,11 @@
         const nextCardCls = `f-card ${stCls}${accentCls}${hlCls}`;
         if (card.className !== nextCardCls) card.className = nextCardCls;
 
-        const qTxt = f.queue === 0 ? 'КРИТ' : `Ч${f.queue}`;
-        const qCls = f.queue === 0 ? 'b-crit' : 'b-q';
-        const gpvTag = isPlannedGpv ? ` <span class="badge b-gpv">📅 ГПВ</span>` : (!f.on && !isOutage && !isMicro && !hubTripped && f.achrShed ? ` <span class="badge b-crit">АЧР</span>` : '');
+        const qTxt = isConstructing ? 'БУД' : f.queue === 0 ? 'КРИТ' : `Ч${f.queue}`;
+        const qCls = isConstructing ? 'b-gpv' : f.queue === 0 ? 'b-crit' : 'b-q';
+        const gpvTag = isConstructing ? '' : isPlannedGpv ? ` <span class="badge b-gpv">📅 ГПВ</span>` : (!f.on && !isOutage && !isMicro && !hubTripped && f.achrShed ? ` <span class="badge b-crit">АЧР</span>` : '');
         // Show −2.4%/г warning when a critical feeder is actually OFF and draining trust
-        const critPenaltyTag = f.baseCrit && !effectivelyOn
+        const critPenaltyTag = !isConstructing && f.baseCrit && !effectivelyOn
           ? `<span class="mono text-red" style="font-size:8px; font-weight:800;">−2.4%/г</span>`
           : '';
         const growthRatio = f.initialBaseMW ? f.baseMW / f.initialBaseMW : 1;
@@ -4487,7 +4522,15 @@
         let barPct = 0, barCol = 'var(--emerald)';
         let bgFillPct = 0, bgFillCol = 'rgba(16, 185, 129, 0.07)';
 
-        if (hubTripped) {
+        if (isConstructing) {
+          const totalH = f.buildTotalH || 30;
+          const pct = Math.max(0, Math.min(100, ((totalH - (f.buildLeftH || 0)) / totalH) * 100));
+          subTxt = `<span class="text-cyan">🏗️ ~${(f.buildEstMW || f.baseMW).toFixed(1)}М • ${fmtHoursMin(f.buildLeftH || 0)}</span>`;
+          barPct = Math.round(pct);
+          barCol = 'var(--cyan)';
+          bgFillPct = Math.round(pct);
+          bgFillCol = 'rgba(6, 182, 212, 0.08)';
+        } else if (hubTripped) {
           subTxt = `<span class="text-red">ВУЗОЛ ВИБИТО</span>`; barPct = 100; barCol = 'var(--crimson)';
         } else if (isPartialOutage) {
           const crewTag = f.crewAssigned ? `РЕМ ${fmtHoursMin(f.outageLeftH)}` : 'ОЧІКУЄ БРИГ.';
@@ -4674,7 +4717,7 @@
         <div class="card flex-col gap-15">
           ${state.feeders.map(f => `
             <div class="flex justify-between items-center gap-1" style="font-size:10.5px;">
-              <span>${f.name}${f.phase > 1 ? ` (${toRoman(f.phase)})` : ''} <span class="mono text-muted">(${f.hub === 'N' ? 'Пн' : 'Пд'} • ${f.baseMW}М)</span></span>
+              <span>${f.name}${f.phase > 1 ? ` (${toRoman(f.phase)})` : ''} <span class="mono text-muted">(${f.hub === 'N' ? 'Пн' : 'Пд'} • ${f.constructing ? `буд. ~${(f.buildEstMW || f.baseMW).toFixed(1)}М` : `${f.baseMW}М`})</span></span>
               <div class="flex items-center gap-1">
                 ${[1, 2, 3, 0].map(q => `<button class="action-btn ${f.queue === q ? (q === 0 ? 'amber' : 'cyan') : ''}" style="padding:3px 6px; font-size:9px; ${f.queue === q ? 'font-weight:800;' : 'opacity:0.65;'}" onclick="setFeederQueue('${f.id}', ${q})">${q === 0 ? 'КРИТ' : 'Ч' + q}</button>`).join('')}
               </div>
@@ -4929,17 +4972,18 @@
         const fx = f.x * w, fy = f.y * h;
         hitNodes.push({ id: f.id, x: fx, y: fy });
 
+        const isConstructing = !!f.constructing;
         const hubTripped = state.hubs[f.hub].tripLeftH > 0;
-        const isOut = f.outageLeftH > 0 || hubTripped;
-        const isMicro = f.microOutageLeftH > 0 && !isOut;
-        const isPlannedGpv = !f.on && !isOut && !isMicro && f.queue > 0 && offQs.includes(f.queue) && f.manualOverride === null;
-        const isOvertime = f.on && !isOut && !isMicro && f.overtime && f.overtime.active && f.overtime.currentBonus > 0.02;
-        const active = f.on && !isOut && !isMicro;
-        const col = isOut ? '#ef4444' : isMicro ? '#f59e0b' : isPlannedGpv ? 'rgba(245,158,11,0.52)' : !active ? 'rgba(100,116,139,0.28)' : isOvertime ? '#a855f7' : f.waveMult > 1.12 ? '#f59e0b' : '#10b981';
+        const isOut = !isConstructing && (f.outageLeftH > 0 || hubTripped);
+        const isMicro = !isConstructing && f.microOutageLeftH > 0 && !isOut;
+        const isPlannedGpv = !isConstructing && !f.on && !isOut && !isMicro && f.queue > 0 && offQs.includes(f.queue) && f.manualOverride === null;
+        const isOvertime = !isConstructing && f.on && !isOut && !isMicro && f.overtime && f.overtime.active && f.overtime.currentBonus > 0.02;
+        const active = !isConstructing && f.on && !isOut && !isMicro;
+        const col = isConstructing ? 'rgba(6,182,212,0.52)' : isOut ? '#ef4444' : isMicro ? '#f59e0b' : isPlannedGpv ? 'rgba(245,158,11,0.52)' : !active ? 'rgba(100,116,139,0.28)' : isOvertime ? '#a855f7' : f.waveMult > 1.12 ? '#f59e0b' : '#10b981';
 
         ctx.strokeStyle = col;
         ctx.lineWidth = active ? 1.6 : 1;
-        if (isPlannedGpv) ctx.setLineDash([3, 3]);
+        if (isPlannedGpv || isConstructing) ctx.setLineDash([3, 3]);
         ctx.beginPath();
         ctx.moveTo(hp.x, hp.y);
         ctx.lineTo(fx, fy);
