@@ -108,10 +108,26 @@
       <p class="subtitle">Оберіть версію гри для запуску. Кожна версія зберігає прогрес окремо.</p>
     </header>
 
-    <a class="ver-card latest" href="./versions/v2.5.1/">
+    <a class="ver-card latest" href="./versions/v2.6.0/">
+      <div class="ver-top">
+        <span class="ver-title">v2.6.0</span>
+        <span class="badge b-new">Нова • Модульна</span>
+      </div>
+      <ul class="ver-list">
+        <li><strong>Модульна архітектура:</strong> розділено на <code>index.html</code>, <code>style.css</code>, <code>js/balance.js</code>, <code>js/main.js</code> + <code>assets/</code></li>
+        <li><strong>Оптимізація для iPhone:</strong> захист від втрати тапів у «Станціях» (<code>pointerdown</code>) та економія батареї (10 FPS на паузі)</li>
+        <li>Єдиний файл балансу <code>js/balance.js</code> + окреме збереження <code>hz50_v260_save</code></li>
+      </ul>
+      <div class="ver-cta cta-cyan">
+        <span>Запустити v2.6.0</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="ver-card" href="./versions/v2.5.1/">
       <div class="ver-top">
         <span class="ver-title">v2.5.1</span>
-        <span class="badge b-new">Нова • Баланс парку</span>
+        <span class="badge b-old">Попередня</span>
       </div>
       <ul class="ver-list">
         <li><strong>Прогресивне старіння OPEX:</strong> <code>+12%/добу</code> до 5д, далі <code>+25%/добу</code> (вигідніше оновлювати старі станції)</li>
@@ -119,7 +135,7 @@
         <li>На SCADA-мапі видно резерв: <code>ТЕЦ 19/48</code> (поточна / встановлена МВт)</li>
         <li>Тости <code>warn/danger</code> опущено нижче смужки телеметрії на «Станціях» і «Звіті»</li>
       </ul>
-      <div class="ver-cta cta-cyan">
+      <div class="ver-cta cta-muted">
         <span>Запустити v2.5.1</span>
         <span>→</span>
       </div>
