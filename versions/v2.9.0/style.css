@@ -605,7 +605,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      height: 246px;
+      height: 274px;
       border-radius: 13px;
       border: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(10, 16, 28, 0.96) 0%, rgba(5, 9, 16, 0.98) 100%);
@@ -1284,14 +1284,14 @@
     /* Responsive Layouts (v1.9.2+) */
     .dr-pill { flex-shrink: 0; }
     @media (max-height: 760px) {
-      #map-wrap { height: 205px; }
+      #map-wrap { height: 236px; }
       .telemetry-split { gap: 4px; }
       .risk-card svg { height: 34px !important; }
       .dock-chip { min-height: 36px; }
     }
     @media (min-width: 780px) {
       #app { max-width: 720px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); box-shadow: 0 0 60px rgba(0,0,0,0.45); }
-      #map-wrap { height: 340px; }
+      #map-wrap { height: 368px; }
       #feeders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .control-dock { border-radius: 14px 14px 0 0; }
       #toast-box { max-width: 520px; }

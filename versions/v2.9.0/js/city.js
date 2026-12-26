@@ -278,17 +278,17 @@
       drawTrafficLane(0.48, 0.72, 0.76, 0.98, 2, 0.060, 0.62);
     }
 
-    // 4. Exact Locked Map Coordinates on city_terrain.jpg
-    const aesPos  = { x: tx(0.112), y: ty(0.228) };
+    // 4. Exact Locked Map Coordinates on city_terrain.jpg (framed inside safe viewport band)
+    const aesPos  = { x: tx(0.112), y: ty(0.258) };
     const tesPos  = { x: tx(0.124), y: ty(0.525) };
-    const gpuPos  = { x: tx(0.146), y: ty(0.822) };
-    const gesPos  = { x: tx(0.352), y: ty(0.148) };
+    const gpuPos  = { x: tx(0.146), y: ty(0.782) };
+    const gesPos  = { x: tx(0.308), y: ty(0.198) };
 
     // All 4 painted concrete pylon footings along the utility corridor!
-    const pnPos   = { x: tx(0.366), y: ty(0.302) };
-    const rel1Pos = { x: tx(0.366), y: ty(0.482) };
-    const pdPos   = { x: tx(0.366), y: ty(0.684) };
-    const rel2Pos = { x: tx(0.366), y: ty(0.888) };
+    const pnPos   = { x: tx(0.368), y: ty(0.332) };
+    const rel1Pos = { x: tx(0.368), y: ty(0.505) };
+    const pdPos   = { x: tx(0.368), y: ty(0.684) };
+    const rel2Pos = { x: tx(0.368), y: ty(0.855) };
 
     refs.hitPlants = [
       { id: 'aes', x: aesPos.x, y: aesPos.y - 12 * sp },
@@ -392,7 +392,7 @@
           }
         }
         drawLabelPill(
-          c, gesPos.x, gesPos.y + 16 * sp,
+          c, gesPos.x - 12 * sp, gesPos.y + 13 * sp,
           `ГЕС ${Math.round(baseAvail.ges)}`,
           gesFault ? '#fca5a5' : '#67e8f9',
           gesFault ? 'rgba(239,68,68,0.65)' : 'rgba(6,182,212,0.45)'
@@ -449,7 +449,7 @@
           });
         }
         drawLabelPill(
-          c, gpuPos.x, gpuPos.y + 15 * sp,
+          c, gpuPos.x, gpuPos.y + 12 * sp,
           `ГПУ ${Math.round(st.gpuMW)}`,
           gpuFault ? '#fca5a5' : activeGpu ? '#e9d5ff' : '#94a3b8',
           gpuFault ? 'rgba(239,68,68,0.65)' : activeGpu ? 'rgba(168,85,247,0.5)' : undefined
@@ -483,22 +483,22 @@
 
     // --- City Districts Mapped Exactly onto North & South Bank Painted Blocks! ---
     const northSlots = [
-      { u: 0.655, v: 0.295 }, // N0: Лікарня №4 (bridge approach medical block)
-      { u: 0.558, v: 0.115 }, // N1: Водоканал (upper riverfront block)
+      { u: 0.655, v: 0.305 }, // N0: Лікарня №4 (bridge approach medical block)
+      { u: 0.542, v: 0.215 }, // N1: Водоканал (upper riverfront block — fully visible!)
       { u: 0.825, v: 0.445 }, // N2: ЖК Зарічний (prominent riverfront diamond)
-      { u: 0.835, v: 0.255 }, // N3: Масив Оболонь (plaza diamond)
-      { u: 0.742, v: 0.150 }, // N4: Квартал Лісовий
-      { u: 0.935, v: 0.350 }, // N5: ТРЦ / Дата-Центр
-      { u: 0.905, v: 0.145 }  // N6: Зарядний Хаб EV
+      { u: 0.835, v: 0.265 }, // N3: Масив Оболонь (plaza diamond)
+      { u: 0.735, v: 0.205 }, // N4: Квартал Лісовий
+      { u: 0.928, v: 0.355 }, // N5: ТРЦ / Дата-Центр
+      { u: 0.905, v: 0.215 }  // N6: Зарядний Хаб EV
     ];
     const southSlots = [
-      { u: 0.565, v: 0.695 }, // S0: Тепломережа (south bridgehead block)
-      { u: 0.848, v: 0.825 }, // S1: Завод Титан (large southeast industrial block)
-      { u: 0.668, v: 0.805 }, // S2: ЖК Парковий (central south diamond)
-      { u: 0.548, v: 0.898 }, // S3: Електротранспорт (avenue tram depot plaza)
-      { u: 0.758, v: 0.918 }, // S4: ЖК Сонячний
-      { u: 0.942, v: 0.910 }, // S5: Логістичний Хаб
-      { u: 0.942, v: 0.725 }  // S6: Холодокомбінат
+      { u: 0.565, v: 0.685 }, // S0: Тепломережа (south bridgehead block)
+      { u: 0.848, v: 0.775 }, // S1: Завод Титан (large southeast industrial block)
+      { u: 0.672, v: 0.768 }, // S2: ЖК Парковий (central south diamond)
+      { u: 0.535, v: 0.818 }, // S3: Електротранспорт (avenue tram depot plaza)
+      { u: 0.762, v: 0.828 }, // S4: ЖК Сонячний
+      { u: 0.925, v: 0.815 }, // S5: Логістичний Хаб
+      { u: 0.928, v: 0.695 }  // S6: Холодокомбінат
     ];
 
     const feeders = st.feeders || [];
