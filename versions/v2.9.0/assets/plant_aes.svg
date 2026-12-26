@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 135" width="150" height="135">
+  <defs>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475973"/>
+      <stop offset="55%" stop-color="#35455c"/>
+      <stop offset="100%" stop-color="#222e40"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a374b"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#586d8a"/>
+      <stop offset="100%" stop-color="#354459"/>
+    </linearGradient>
+    <linearGradient id="concL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#647892"/>
+      <stop offset="42%" stop-color="#43546b"/>
+      <stop offset="82%" stop-color="#243042"/>
+      <stop offset="100%" stop-color="#18212e"/>
+    </linearGradient>
+    <linearGradient id="brickL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c454a"/>
+      <stop offset="50%" stop-color="#453338"/>
+      <stop offset="100%" stop-color="#2d2125"/>
+    </linearGradient>
+    <linearGradient id="brickR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2d32"/>
+      <stop offset="100%" stop-color="#1f161a"/>
+    </linearGradient>
+    <radialGradient id="domeG" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#7c92b0"/>
+      <stop offset="55%" stop-color="#3e4f66"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </radialGradient>
+    <radialGradient id="aoG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(2,6,14,0.72)"/>
+      <stop offset="65%" stop-color="rgba(2,6,14,0.34)"/>
+      <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
+    </radialGradient>
+</defs>
+
+  <ellipse cx="76" cy="104" rx="64" ry="26" fill="url(#aoG)"/>
+
+  <!-- Back Cooling Tower -->
+  <g transform="translate(94, 18)">
+    <ellipse cx="2" cy="71" rx="22" ry="9.5" fill="url(#aoG)"/>
+    <path d="M-20,68 Q-12,35 -14,6 L14,6 Q12,35 20,68 Z" fill="url(#concL)" stroke="#52657d" stroke-width="0.7"/>
+    <path d="M-11,7 Q-8,36 -13,68 M-4,7 Q-3,36 -5,68 M4,7 Q3,36 5,68 M11,7 Q8,36 13,68" stroke="rgba(226,232,240,0.16)" stroke-width="0.7" fill="none"/>
+    <path d="M-14,22 Q0,26 14,22 M-15.5,44 Q0,49 15.5,44" stroke="rgba(15,23,42,0.38)" stroke-width="0.8" fill="none"/>
+    <ellipse cx="0" cy="68" rx="20" ry="8.5" fill="#182232" stroke="#475569" stroke-width="0.7"/>
+    <path d="M-18,67 L-15,71 M-12,69 L-9,73 M-5,70 L-2,74 M3,70 L6,74 M10,69 L13,73" stroke="#7c90b0" stroke-width="1"/>
+    <ellipse cx="0" cy="6" rx="14" ry="5.5" fill="#0b111c" stroke="#94a3b8" stroke-width="0.9"/>
+    <ellipse cx="0" cy="6.8" rx="11.5" ry="4" fill="#05080f"/>
+  </g>
+
+  <!-- Reactor Containment Building & Dome + Turbine Hall -->
+  <g transform="translate(75, 52)">
+    <ellipse cx="6" cy="54" rx="28" ry="12" fill="url(#aoG)"/>
+    <path d="M-16,44 L-16,20 A16,7 0 0,1 16,20 L16,44 A16,7 0 0,1 -16,44 Z" fill="url(#concL)" stroke="#52657d" stroke-width="0.8"/>
+    <path d="M-16,20 A16,15 0 0,1 16,20 Z" fill="url(#domeG)" stroke="#7c90b0" stroke-width="0.8"/>
+    <ellipse cx="0" cy="20" rx="16" ry="5.5" fill="none" stroke="rgba(226,232,240,0.3)" stroke-width="0.8"/>
+    <!-- Red warning beacon mount -->
+    <line x1="0" y1="5" x2="0" y2="1" stroke="#cbd5e1" stroke-width="0.9"/>
+    <!-- Turbine hall -->
+    <polygon points="-4,46 18,35 36,44 14,55" fill="url(#roofG)" stroke="#7c90b0" stroke-width="0.7"/>
+    <polygon points="-4,46 14,55 14,68 -4,59" fill="url(#wallL)"/>
+    <polygon points="14,55 36,44 36,57 14,68" fill="url(#wallR)"/>
+    <!-- Roof vents & transformers -->
+    <polygon points="8,44 18,39 22,41 12,46" fill="#263447" stroke="#64748b" stroke-width="0.5"/>
+    <rect x="20" y="57" width="5" height="5" rx="1" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>
+    <rect x="27" y="53" width="5" height="5" rx="1" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>
+  </g>
+
+  <!-- Front Cooling Tower -->
+  <g transform="translate(46, 26)">
+    <ellipse cx="2" cy="75" rx="26" ry="11" fill="url(#aoG)"/>
+    <path d="M-22,72 Q-13,37 -15,6 L15,6 Q13,37 22,72 Z" fill="url(#concL)" stroke="#647892" stroke-width="0.8"/>
+    <path d="M-12,7 Q-9,38 -15,72 M-4,7 Q-3,38 -5,72 M4,7 Q3,38 5,72 M12,7 Q9,38 15,72" stroke="rgba(226,232,240,0.2)" stroke-width="0.75" fill="none"/>
+    <path d="M-14.5,22 Q0,26 14.5,22 M-16,44 Q0,49 16,44 M-19,60 Q0,65 19,60" stroke="rgba(15,23,42,0.38)" stroke-width="0.8" fill="none"/>
+    <path d="M-19,71 L-16,75 M-12,73 L-9,77 M-4,74 L-1,78 M4,74 L7,78 M12,73 L15,77" stroke="#7c90b0" stroke-width="1.2"/>
+    <ellipse cx="0" cy="6" rx="15" ry="5.8" fill="#0b111c" stroke="#cbd5e1" stroke-width="1"/>
+    <ellipse cx="0" cy="6.8" rx="12.5" ry="4.2" fill="#05080f"/>
+  </g>
+
+</svg>

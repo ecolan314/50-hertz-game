@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 140" width="130" height="140">
+  <defs>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475973"/>
+      <stop offset="55%" stop-color="#35455c"/>
+      <stop offset="100%" stop-color="#222e40"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a374b"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#586d8a"/>
+      <stop offset="100%" stop-color="#354459"/>
+    </linearGradient>
+    <linearGradient id="concL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#647892"/>
+      <stop offset="42%" stop-color="#43546b"/>
+      <stop offset="82%" stop-color="#243042"/>
+      <stop offset="100%" stop-color="#18212e"/>
+    </linearGradient>
+    <linearGradient id="brickL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c454a"/>
+      <stop offset="50%" stop-color="#453338"/>
+      <stop offset="100%" stop-color="#2d2125"/>
+    </linearGradient>
+    <linearGradient id="brickR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2d32"/>
+      <stop offset="100%" stop-color="#1f161a"/>
+    </linearGradient>
+    <radialGradient id="domeG" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#7c92b0"/>
+      <stop offset="55%" stop-color="#3e4f66"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </radialGradient>
+    <radialGradient id="aoG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(2,6,14,0.72)"/>
+      <stop offset="65%" stop-color="rgba(2,6,14,0.34)"/>
+      <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
+    </radialGradient>
+</defs>
+
+  <ellipse cx="66" cy="116" rx="52" ry="20" fill="url(#aoG)"/>
+
+  <!-- Tower A (Tall 14-Story Back-Left Apartment Block) -->
+  <g>
+    <polygon points="22,105 54,121 54,30 22,14" fill="url(#wallL)" stroke="#1e293b" stroke-width="0.7"/>
+    <polygon points="54,121 82,107 82,16 54,30" fill="url(#wallR)" stroke="#0f172a" stroke-width="0.7"/>
+    <polygon points="50,2 82,16 54,30 22,14" fill="url(#roofG)" stroke="#94a3b8" stroke-width="0.8"/>
+    <polygon points="32,19 39,22.5 39,113 32,109.5" fill="rgba(15,23,42,0.38)"/>
+    <polygon points="63,26 71,22 71,112 63,116" fill="rgba(2,6,14,0.42)"/>
+    <path d="M22,33 L54,49 L82,35 M22,51 L54,67 L82,53 M22,69 L54,85 L82,71 M22,87 L54,103 L82,89" fill="none" stroke="rgba(226,232,240,0.15)" stroke-width="0.65"/>
+    <polygon points="44,13 54,18 63,13.5 53,8.5" fill="#7c90b0"/>
+    <polygon points="44,13 54,18 54,23 44,18" fill="#3b4c63"/>
+    <line x1="53" y1="8.5" x2="53" y2="0" stroke="#cbd5e1" stroke-width="0.9"/>
+  </g>
+
+  <!-- Tower B (10-Story Front-Right Apartment Wing) -->
+  <g>
+    <polygon points="58,122 85,136 85,64 58,50" fill="#4e6380" stroke="#1e293b" stroke-width="0.7"/>
+    <polygon points="85,136 110,123 110,51 85,64" fill="#273549" stroke="#0f172a" stroke-width="0.7"/>
+    <polygon points="83,38 110,51 85,64 58,50" fill="#607899" stroke="#cbd5e1" stroke-width="0.8"/>
+    <polygon points="67,55 74,58.5 74,130 67,126.5" fill="rgba(15,23,42,0.38)"/>
+    <path d="M58,69 L85,83 L110,70 M58,87 L85,101 L110,88 M58,105 L85,119 L110,106" fill="none" stroke="rgba(226,232,240,0.16)" stroke-width="0.65"/>
+    <polygon points="68,127 77,131.5 73,134.5 64,130" fill="#94a3b8"/>
+  </g>
+
+</svg>

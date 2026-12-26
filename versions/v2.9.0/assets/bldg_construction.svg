@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 130" width="125" height="130">
+  <defs>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475973"/>
+      <stop offset="55%" stop-color="#35455c"/>
+      <stop offset="100%" stop-color="#222e40"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a374b"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#586d8a"/>
+      <stop offset="100%" stop-color="#354459"/>
+    </linearGradient>
+    <linearGradient id="concL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#647892"/>
+      <stop offset="42%" stop-color="#43546b"/>
+      <stop offset="82%" stop-color="#243042"/>
+      <stop offset="100%" stop-color="#18212e"/>
+    </linearGradient>
+    <linearGradient id="brickL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c454a"/>
+      <stop offset="50%" stop-color="#453338"/>
+      <stop offset="100%" stop-color="#2d2125"/>
+    </linearGradient>
+    <linearGradient id="brickR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2d32"/>
+      <stop offset="100%" stop-color="#1f161a"/>
+    </linearGradient>
+    <radialGradient id="domeG" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#7c92b0"/>
+      <stop offset="55%" stop-color="#3e4f66"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </radialGradient>
+    <radialGradient id="aoG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(2,6,14,0.72)"/>
+      <stop offset="65%" stop-color="rgba(2,6,14,0.34)"/>
+      <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
+    </radialGradient>
+</defs>
+
+  <ellipse cx="62" cy="105" rx="46" ry="18" fill="url(#aoG)"/>
+  <polygon points="60,84 96,101 60,118 24,101" fill="#3b4a5e" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <path d="M31,100 L31,83 M60,114 L60,97 M89,100 L89,83 M60,85 L60,68" stroke="#cbd5e1" stroke-width="1.7"/>
+  <polygon points="60,67 96,84 60,101 24,84" fill="#475970" stroke="#94a3b8" stroke-width="0.8"/>
+  <path d="M31,83 L31,67 M60,97 L60,81 M89,83 L89,67 M60,68 L60,53" stroke="#cbd5e1" stroke-width="1.5"/>
+  <polygon points="60,52 85,64 60,76 35,64" fill="rgba(71,85,105,0.88)" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <!-- Lattice Tower Crane -->
+  <g stroke="#f59e0b" fill="none">
+    <rect x="74" y="16" width="5.2" height="86" stroke-width="1.2"/>
+    <path d="M74,90 L79.2,82 L74,74 L79.2,66 L74,58 L79.2,50 L74,42 L79.2,34 L74,26" stroke-width="0.8"/>
+    <path d="M22,20 L100,20 M76.6,8 L26,20 M76.6,8 L98,20" stroke-width="1.2"/>
+    <line x1="76.6" y1="8" x2="76.6" y2="20" stroke-width="1.4"/>
+    <rect x="92" y="20" width="7.5" height="5.5" fill="#475569" stroke="#cbd5e1" stroke-width="0.6"/>
+    <line x1="40" y1="20" x2="40" y2="47" stroke="#e2e8f0" stroke-width="0.9"/>
+    <rect x="36" y="47" width="8" height="4.2" fill="#38bdf8" stroke="none"/>
+  </g>
+
+</svg>

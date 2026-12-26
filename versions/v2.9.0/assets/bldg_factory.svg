@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120" width="140" height="120">
+  <defs>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475973"/>
+      <stop offset="55%" stop-color="#35455c"/>
+      <stop offset="100%" stop-color="#222e40"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a374b"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#586d8a"/>
+      <stop offset="100%" stop-color="#354459"/>
+    </linearGradient>
+    <linearGradient id="concL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#647892"/>
+      <stop offset="42%" stop-color="#43546b"/>
+      <stop offset="82%" stop-color="#243042"/>
+      <stop offset="100%" stop-color="#18212e"/>
+    </linearGradient>
+    <linearGradient id="brickL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c454a"/>
+      <stop offset="50%" stop-color="#453338"/>
+      <stop offset="100%" stop-color="#2d2125"/>
+    </linearGradient>
+    <linearGradient id="brickR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2d32"/>
+      <stop offset="100%" stop-color="#1f161a"/>
+    </linearGradient>
+    <radialGradient id="domeG" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#7c92b0"/>
+      <stop offset="55%" stop-color="#3e4f66"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </radialGradient>
+    <radialGradient id="aoG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(2,6,14,0.72)"/>
+      <stop offset="65%" stop-color="rgba(2,6,14,0.34)"/>
+      <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
+    </radialGradient>
+</defs>
+
+  <ellipse cx="70" cy="95" rx="56" ry="22" fill="url(#aoG)"/>
+  <polygon points="22,86 68,109 68,77 22,54" fill="#3a4861" stroke="#1e293b" stroke-width="0.7"/>
+  <polygon points="68,109 114,86 114,54 68,77" fill="#222c3f" stroke="#0f172a" stroke-width="0.7"/>
+  <!-- 3 Sawtooth Skylight Bays -->
+  <polygon points="22,54 39,40 85,63 68,77" fill="#4a5d7a" stroke="#7c90b0" stroke-width="0.7"/>
+  <polygon points="39,40 54,47 100,70 85,63" fill="#1e3a5f"/>
+  <polygon points="38,47 55,33 101,56 84,70" fill="#526787" stroke="#7c90b0" stroke-width="0.7"/>
+  <polygon points="55,33 68,40 114,63 101,56" fill="#1e3a5f"/>
+  <polygon points="54,40 68,26 114,49 100,63" fill="#5b7294" stroke="#94a3b8" stroke-width="0.7"/>
+  <!-- Smokestack + Cargo Containers -->
+  <path d="M98,64 L99.5,12 L105,12 L106.5,64 Z" fill="url(#concL)" stroke="#334155" stroke-width="0.6"/>
+  <rect x="99.3" y="16" width="5.9" height="4.2" fill="#f59e0b"/>
+  <polygon points="78,107 90,101 96,104 84,110" fill="#0284c7"/>
+  <polygon points="84,110 96,104 96,109 84,115" fill="#0369a1"/>
+  <polygon points="87,110 99,104 105,107 93,113" fill="#ea580c"/>
+
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 105" width="90" height="105">
+  <defs>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475973"/>
+      <stop offset="55%" stop-color="#35455c"/>
+      <stop offset="100%" stop-color="#222e40"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a374b"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#586d8a"/>
+      <stop offset="100%" stop-color="#354459"/>
+    </linearGradient>
+    <linearGradient id="concL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#647892"/>
+      <stop offset="42%" stop-color="#43546b"/>
+      <stop offset="82%" stop-color="#243042"/>
+      <stop offset="100%" stop-color="#18212e"/>
+    </linearGradient>
+    <linearGradient id="brickL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c454a"/>
+      <stop offset="50%" stop-color="#453338"/>
+      <stop offset="100%" stop-color="#2d2125"/>
+    </linearGradient>
+    <linearGradient id="brickR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2d32"/>
+      <stop offset="100%" stop-color="#1f161a"/>
+    </linearGradient>
+    <radialGradient id="domeG" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#7c92b0"/>
+      <stop offset="55%" stop-color="#3e4f66"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </radialGradient>
+    <radialGradient id="aoG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(2,6,14,0.72)"/>
+      <stop offset="65%" stop-color="rgba(2,6,14,0.34)"/>
+      <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
+    </radialGradient>
+</defs>
+
+  <ellipse cx="45" cy="88" rx="22" ry="9" fill="url(#aoG)"/>
+  <g stroke="#94a3b8" stroke-linecap="round">
+    <line x1="36" y1="87" x2="43.5" y2="16" stroke-width="1.3"/>
+    <line x1="54" y1="87" x2="46.5" y2="16" stroke-width="1.3"/>
+    <path d="M38,72 L52,72 L40,56 L50,56 L41.5,40 L48.5,40" fill="none" stroke-width="0.8" opacity="0.75"/>
+    <path d="M24,34 L45,29 L66,34 M28,49 L45,44 L62,49" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+    <line x1="24" y1="34" x2="24" y2="39" stroke="#38bdf8" stroke-width="1.2"/>
+    <line x1="66" y1="34" x2="66" y2="39" stroke="#38bdf8" stroke-width="1.2"/>
+  </g>
+
+</svg>

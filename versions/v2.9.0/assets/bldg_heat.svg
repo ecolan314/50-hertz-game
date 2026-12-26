@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 115" width="120" height="115">
+  <defs>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475973"/>
+      <stop offset="55%" stop-color="#35455c"/>
+      <stop offset="100%" stop-color="#222e40"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a374b"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#586d8a"/>
+      <stop offset="100%" stop-color="#354459"/>
+    </linearGradient>
+    <linearGradient id="concL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#647892"/>
+      <stop offset="42%" stop-color="#43546b"/>
+      <stop offset="82%" stop-color="#243042"/>
+      <stop offset="100%" stop-color="#18212e"/>
+    </linearGradient>
+    <linearGradient id="brickL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c454a"/>
+      <stop offset="50%" stop-color="#453338"/>
+      <stop offset="100%" stop-color="#2d2125"/>
+    </linearGradient>
+    <linearGradient id="brickR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2d32"/>
+      <stop offset="100%" stop-color="#1f161a"/>
+    </linearGradient>
+    <radialGradient id="domeG" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#7c92b0"/>
+      <stop offset="55%" stop-color="#3e4f66"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </radialGradient>
+    <radialGradient id="aoG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(2,6,14,0.72)"/>
+      <stop offset="65%" stop-color="rgba(2,6,14,0.34)"/>
+      <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
+    </radialGradient>
+</defs>
+
+  <ellipse cx="62" cy="91" rx="46" ry="18" fill="url(#aoG)"/>
+  <g transform="translate(34, 62)">
+    <path d="M-10,27 L-10,4 A10,4.5 0 0,1 10,4 L10,27 A10,4.5 0 0,1 -10,27 Z" fill="url(#concL)" stroke="#cbd5e1" stroke-width="0.7"/>
+    <ellipse cx="0" cy="4" rx="10" ry="4.5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.7"/>
+  </g>
+  <polygon points="45,85 74,100 74,68 45,53" fill="url(#brickL)" stroke="#1e293b" stroke-width="0.6"/>
+  <polygon points="74,100 102,86 102,54 74,68" fill="url(#brickR)" stroke="#141c28" stroke-width="0.6"/>
+  <polygon points="73,40 102,54 74,68 45,53" fill="#52454c" stroke="#94a3b8" stroke-width="0.8"/>
+  <rect x="66" y="16" width="4.4" height="36" rx="1" fill="url(#concL)" stroke="#334155" stroke-width="0.5"/>
+  <rect x="66" y="19" width="4.4" height="3.2" fill="#f97316"/>
+  <rect x="76" y="20" width="4.4" height="34" rx="1" fill="url(#concL)" stroke="#334155" stroke-width="0.5"/>
+  <rect x="76" y="23" width="4.4" height="3.2" fill="#f97316"/>
+  <path d="M88,93 L99,98 L106,95" fill="none" stroke="#e2e8f0" stroke-width="2.3"/>
+
+</svg>
